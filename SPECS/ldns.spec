@@ -39,7 +39,7 @@
 Summary: Low-level DNS(SEC) library with API
 Name: ldns
 Version: 1.7.0
-Release: 20%{?dist}
+Release: 21%{?dist}
 
 License: BSD
 Url: http://www.nlnetlabs.nl/%{name}/
@@ -47,6 +47,7 @@ Source0: http://www.nlnetlabs.nl/downloads/%{name}/%{name}-%{version}.tar.gz
 Patch1: ldns-1.7.0-multilib.patch
 Patch2: ldns-1.7.0-parse-limit.patch
 Patch3: ldns-1.7.0-realloc.patch
+Patch4: ldns-1.7.0-coverity.patch
 
 Group: System Environment/Libraries
 # Only needed for builds from svn snapshot
@@ -158,6 +159,7 @@ pushd %{pkgname}
 %patch1 -p2 -b .multilib
 %patch2 -p1 -b .limit
 %patch3 -p1 -b .realloc
+%patch4 -p1 -b .covscan
 # To built svn snapshots
 %if 0%{snapshot}
   rm config.guess config.sub ltmain.sh
@@ -353,6 +355,9 @@ rm -rf doc/man
 %doc doc
 
 %changelog
+* Tue Jul 23 2019 Martin Osvald <mosvald@redhat.com> - 1.7.0-21
+- Fix for issues found by covscan (#1602571)
+
 * Tue Jul 10 2018 Petr Menšík <pemensik@redhat.com> - 1.7.0-20
 - Add all depends, spec cleanup, use full python interpreter
 
