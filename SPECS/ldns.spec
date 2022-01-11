@@ -18,7 +18,7 @@
 # GOST is not allowed in Fedora/RHEL due to legal reasons (not NIST ECC)
 %bcond_with     gost
 
-%{?!snapshot:         %global snapshot        0}
+%{?!snapshot:         %global snapshot        1}
 
 %if %{with python2} || %{with python3}
 %{?filter_setup:
@@ -39,7 +39,7 @@
 Summary: Low-level DNS(SEC) library with API
 Name: ldns
 Version: 1.7.1
-Release: 7%{?dist}
+Release: 8%{?dist}
 
 License: BSD
 Url: https://www.nlnetlabs.nl/%{name}/
@@ -48,6 +48,8 @@ Source1: https://www.nlnetlabs.nl/downloads/%{name}/%{name}-%{version}.tar.gz.as
 # Willem Toorop, https://www.nlnetlabs.nl/people/
 Source2: https://keys.openpgp.org/vks/v1/by-fingerprint/DC34EE5DB2417BCC151E5100E5F8F8212F77A498#/wtoorop.asc
 Patch1: ldns-1.7.0-multilib.patch
+# 2008445 - https://github.com/NLnetLabs/ldns/commit/12ab6f7a408cd99e9b43b7db86724c2ee66bc36e
+Patch2: ldns-1.7.1-openssl-build.patch
 
 # Only needed for builds from svn snapshot
 %if 0%{snapshot}
@@ -349,6 +351,9 @@ rm -rf doc/man
 %doc doc
 
 %changelog
+* Wed Oct 13 2021 Richard Lescak <rlescak@redhat.com> - 1.7.1-8
+- Added patch for failing rebuild with OpenSSL 3.0.0 (#2008445)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.7.1-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
