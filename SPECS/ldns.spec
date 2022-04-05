@@ -39,7 +39,7 @@
 Summary: Low-level DNS(SEC) library with API
 Name: ldns
 Version: 1.7.1
-Release: 8%{?dist}
+Release: 10%{?dist}
 
 License: BSD
 Url: https://www.nlnetlabs.nl/%{name}/
@@ -50,6 +50,14 @@ Source2: https://keys.openpgp.org/vks/v1/by-fingerprint/DC34EE5DB2417BCC151E5100
 Patch1: ldns-1.7.0-multilib.patch
 # 2008445 - https://github.com/NLnetLabs/ldns/commit/12ab6f7a408cd99e9b43b7db86724c2ee66bc36e
 Patch2: ldns-1.7.1-openssl-build.patch
+# 2051211 - https://github.com/NLnetLabs/ldns/commit/15d96206996bea969fbc918eb0a4a346f514b9f3
+Patch3: ldns-1.7.1-out-of-boud-read-vuln.patch
+# https://github.com/autoconf-archive/autoconf-archive/commit/7f21e125bbe4e7c93d3bc86cda29c8b8e3b07d52
+# used 'platlib' instead of 'purelib'
+Patch4: ldns-1.7.1-Support-sysconfig-python-module-in-python_devel.patch
+# https://github.com/NLnetLabs/ldns/commit/a5a5dd867fdb934a7ce3637dd9def598f0979247
+Patch5: ldns-1.7.1-Use-PYTHON_LIBS-instead-of-PYTHON_LDFLAGS.patch
+
 
 # Only needed for builds from svn snapshot
 %if 0%{snapshot}
@@ -351,6 +359,13 @@ rm -rf doc/man
 %doc doc
 
 %changelog
+* Fri Feb 25 2022 Richard Lescak <rlescak@redhat.com> - 1.7.1-10
+- use Python LIBS instead of LDFLAGS - fix annocheck issues
+
+* Thu Feb 24 2022 Richard Lescak <rlescak@redhat.com> - 1.7.1-9
+- Fix for CVE-2020-19860 ldns: heap overread vulnerability (#2051211)
+- Added also patch for deprecated distutils Python module used in build
+
 * Wed Oct 13 2021 Richard Lescak <rlescak@redhat.com> - 1.7.1-8
 - Added patch for failing rebuild with OpenSSL 3.0.0 (#2008445)
 
